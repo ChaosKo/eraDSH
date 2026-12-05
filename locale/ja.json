@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Era ゲームブリッジ",
+    "description": "ローカルの eraDSH ブリッジ経由で、管理された Emuera / Era ゲームのインスタンスを読み取り・操作します。era_bridge ツールはエンジンの表示バッファと実際のボタンを観測し、1 回に 1 入力を送信し、地の文は自動で進められます。Windows 専用です。",
+    "detail": "README.ja.md"
+  }
+}

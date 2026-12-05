@@ -1,6 +1,6 @@
 {
   "name": "dsh-era-bridge",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "DeepSeek Harness plugin that reads and controls a managed Emuera/Era game instance through a local bridge.",
   "keywords": ["dsh", "dsh-plugin", "emuera", "era", "game-bridge"],
@@ -29,6 +29,8 @@
     "tests/fixtures/*.txt",
     "erabridge.config.example.json",
     "README.md",
+    "README.en.md",
+    "README.ja.md",
     "TEST-REPORT.md",
     "docs/*.md",
     "LICENSE"

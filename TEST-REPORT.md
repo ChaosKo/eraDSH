@@ -1,5 +1,26 @@
 # eraDSH 实测报告
 
+## 2026-12-05：0.5.1 本地化（日语 locale 与英/日 README）
+
+本轮不加运行期功能，只改「用户看得见什么」。做法是先读安装版 DSH 的取值实现，再按它的真实规则落文件，最后用同一份实现回验。
+
+| 事项 | 结论 | 来源 |
+| --- | --- | --- |
+| locale 文件规则 | `locale/<language id>.json`，读 `meta.title` / `meta.description` | 安装版 `dsh-app-boot/lib/index.js` 的 `dictionariesOf()` |
+| 详情页文件选择 | 沿语言链取第一个声明 `meta.detail` 的 locale，再回退 README | 安装版 `dsh-plugin-detail/lib/types/document.js` 的 `localeDetail()` / `readPackageDocument()` |
+| 语言链 | `ja-JP → ja-jp → ja → en`，链尾固定英文 | 同上 `languageChain()` |
+| 无 `meta.detail` 时的兜底 | 固定 `README.md`，与界面语言无关 | 同上 `README_NAMES` |
+| `ja-JP` 详情页 | `origin=locale`，`README.ja.md`，标题 `# eraDSH` | `artifacts/verify-locale.mjs` 实跑（2026-12-05） |
+| `en-US` 详情页 | `origin=locale`，`README.en.md` | 同上 |
+| `zh-CN` 详情页 | `origin=locale`，`README.md` | 同上 |
+| `de-DE`（无 locale） | `origin=locale`，`README.en.md`——回退到英文而非中文 | 同上 |
+| locale JSON 卫生 | 三名文件均无 BOM、文件名合法、`meta.title` / `description` 非空、`meta.detail` 目标存在 | 同上 |
+| 发布包内容 | 55 个文件，`README.en.md` / `README.ja.md` / `locale/*.json` 均在清单内 | `npm pack --dry-run --json` |
+
+三份 README 都是 142 行、同一节次结构，语言切换行互相指向，`verify-locale.mjs` 也检查了这三条互链。
+
+未覆盖：没有重启 `dsh web`，所以插件管理页与详情页在英/日界面下的**实际渲染**没有肉眼确认；本次也没有进入插件管理页确认插件行的标题显示（界面本身是中文）。日语标题与日语正文只在实现层验证过，没有在日语界面里看过。渲染验证方式与结论记在 [docs/releases/0.5.1.md](docs/releases/0.5.1.md)。
+
 ## 2026-11-09：0.4.1 表现层压缩（`render=compact`）
 
 起因是一局 eraOCG2 练习决斗：409 次工具调用、单次观察平均 6.6 KB，其中纯布局字符占了文本的大头。改造只动可读投影，不动观察身份与授权链。

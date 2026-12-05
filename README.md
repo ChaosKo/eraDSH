@@ -1,8 +1,12 @@
+**中文** · [English](README.en.md) · [日本語](README.ja.md)
+
 # eraDSH
 
 让 DeepSeek Harness 里的 AI **真正读得懂、也点得动** Emuera / Era 游戏。
 
 不是截图猜坐标，也不模拟键盘：桥接直接读引擎的显示缓冲、真实按钮和输入请求，再把操作交回引擎自己执行。
+
+插件标题与说明跟随 DSH 界面语言切换（简体中文 / English / 日本語）。本仓库保留三份 README：[中文](README.md)、[English](README.en.md)、[日本語](README.ja.md)。
 
 ## 能做什么
 

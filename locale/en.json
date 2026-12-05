@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Era game bridge",
-    "description": "Reads and controls a managed Era game instance through the local eraDSH bridge."
+    "description": "Reads and controls a managed Emuera / Era game instance through the local eraDSH bridge. The era_bridge tool observes the engine display buffer and its real buttons, submits one input at a time, and can auto-advance narration. Windows only.",
+    "detail": "README.en.md"
   }
 }
